@@ -968,6 +968,7 @@ struct __attribute__((packed)) CanMessageDriversStatus
 		float16_t maxCurrentFraction;
 		float16_t rmsPositionError;
 		float16_t maxAbsPositionError;
+		float16_t encoderAngleDegrees;			// raw encoder angle in degrees (0-360), only valid for absolute encoders
 	};
 
 	uint16_t numDriversReported : 4,
@@ -977,7 +978,7 @@ struct __attribute__((packed)) CanMessageDriversStatus
 	union
 	{
 		OpenLoopStatus openLoopData[15];			// status of each driver if not closed loop
-		ClosedLoopStatus closedLoopData[5];			// status of each driver if closed loop
+		ClosedLoopStatus closedLoopData[3];			// status of each driver if closed loop (reduced from 5 to 3 to fit encoder angle data)
 	};
 
 	size_t GetActualDataLength() const noexcept
